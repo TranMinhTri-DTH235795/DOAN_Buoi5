@@ -121,6 +121,9 @@ namespace QuanLyCuaHang.Migrations
                     b.Property<string>("DienThoai")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("HoVaTen")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -161,6 +164,9 @@ namespace QuanLyCuaHang.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
+                    b.Property<string>("DiaChi")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("DienThoai")
                         .HasColumnType("nvarchar(max)");
 
@@ -174,6 +180,9 @@ namespace QuanLyCuaHang.Migrations
                     b.Property<string>("MatKhau")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("NgaySinh")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("TenDangNhap")
                         .IsRequired()
@@ -271,20 +280,8 @@ namespace QuanLyCuaHang.Migrations
                     b.Property<string>("HinhAnh")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("KieuKetNoi")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Layout")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int>("LoaiSanPhamID")
                         .HasColumnType("int");
-
-                    b.Property<string>("LoaiSwitch")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("MoTa")
                         .HasColumnType("nvarchar(max)");
