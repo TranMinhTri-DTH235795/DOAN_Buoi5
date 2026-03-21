@@ -71,14 +71,14 @@
             // 
             txtMatKhau.Location = new Point(563, 61);
             txtMatKhau.Name = "txtMatKhau";
-            txtMatKhau.Size = new Size(133, 26);
+            txtMatKhau.Size = new Size(133, 30);
             txtMatKhau.TabIndex = 8;
             // 
             // txtDienThoai
             // 
             txtDienThoai.Location = new Point(115, 58);
             txtDienThoai.Name = "txtDienThoai";
-            txtDienThoai.Size = new Size(118, 26);
+            txtDienThoai.Size = new Size(118, 30);
             txtDienThoai.TabIndex = 9;
             // 
             // label5
@@ -86,7 +86,7 @@
             label5.AutoSize = true;
             label5.Location = new Point(465, 66);
             label5.Name = "label5";
-            label5.Size = new Size(70, 19);
+            label5.Size = new Size(88, 22);
             label5.TabIndex = 3;
             label5.Text = "Mật khẩu:";
             // 
@@ -95,7 +95,7 @@
             label3.AutoSize = true;
             label3.Location = new Point(57, 64);
             label3.Name = "label3";
-            label3.Size = new Size(40, 19);
+            label3.Size = new Size(52, 22);
             label3.TabIndex = 4;
             label3.Text = "SDT:";
             // 
@@ -103,7 +103,7 @@
             // 
             txtDiaChi.Location = new Point(115, 90);
             txtDiaChi.Name = "txtDiaChi";
-            txtDiaChi.Size = new Size(306, 26);
+            txtDiaChi.Size = new Size(306, 30);
             txtDiaChi.TabIndex = 10;
             // 
             // label4
@@ -111,7 +111,7 @@
             label4.AutoSize = true;
             label4.Location = new Point(35, 96);
             label4.Name = "label4";
-            label4.Size = new Size(54, 19);
+            label4.Size = new Size(74, 22);
             label4.TabIndex = 5;
             label4.Text = "Địa chỉ:";
             // 
@@ -119,7 +119,7 @@
             // 
             txtTenDangNhap.Location = new Point(563, 29);
             txtTenDangNhap.Name = "txtTenDangNhap";
-            txtTenDangNhap.Size = new Size(133, 26);
+            txtTenDangNhap.Size = new Size(133, 30);
             txtTenDangNhap.TabIndex = 11;
             // 
             // label2
@@ -127,7 +127,7 @@
             label2.AutoSize = true;
             label2.Location = new Point(428, 32);
             label2.Name = "label2";
-            label2.Size = new Size(101, 19);
+            label2.Size = new Size(130, 22);
             label2.TabIndex = 6;
             label2.Text = "Tên đăng nhập:";
             // 
@@ -135,7 +135,7 @@
             // 
             txtHoVaTen.Location = new Point(115, 26);
             txtHoVaTen.Name = "txtHoVaTen";
-            txtHoVaTen.Size = new Size(286, 26);
+            txtHoVaTen.Size = new Size(286, 30);
             txtHoVaTen.TabIndex = 12;
             // 
             // label1
@@ -143,7 +143,7 @@
             label1.AutoSize = true;
             label1.Location = new Point(18, 29);
             label1.Name = "label1";
-            label1.Size = new Size(76, 19);
+            label1.Size = new Size(99, 22);
             label1.TabIndex = 7;
             label1.Text = "Họ và Tên:";
             // 
@@ -185,7 +185,7 @@
             dateTimePicker.Format = DateTimePickerFormat.Short;
             dateTimePicker.Location = new Point(336, 58);
             dateTimePicker.Name = "dateTimePicker";
-            dateTimePicker.Size = new Size(106, 26);
+            dateTimePicker.Size = new Size(106, 30);
             dateTimePicker.TabIndex = 24;
             // 
             // btnSua
@@ -216,6 +216,7 @@
             btnNhap.TabIndex = 17;
             btnNhap.Text = "Nhập";
             btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // btnXuat
             // 
@@ -225,6 +226,7 @@
             btnXuat.TabIndex = 18;
             btnXuat.Text = "Xuất";
             btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
             // 
             // btnThem
             // 
@@ -263,6 +265,7 @@
             btnThoat.TabIndex = 22;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = true;
+            btnThoat.Click += btnThoat_Click;
             // 
             // btnLuu
             // 
@@ -280,7 +283,7 @@
             cboQuyenHan.Items.AddRange(new object[] { "Nhân viên", "Quản lý" });
             cboQuyenHan.Location = new Point(563, 93);
             cboQuyenHan.Name = "cboQuyenHan";
-            cboQuyenHan.Size = new Size(133, 27);
+            cboQuyenHan.Size = new Size(133, 30);
             cboQuyenHan.TabIndex = 14;
             // 
             // label6
@@ -288,7 +291,7 @@
             label6.AutoSize = true;
             label6.Location = new Point(465, 98);
             label6.Name = "label6";
-            label6.Size = new Size(74, 19);
+            label6.Size = new Size(92, 22);
             label6.TabIndex = 3;
             label6.Text = "Quyền hạn";
             // 
@@ -297,7 +300,7 @@
             label7.AutoSize = true;
             label7.Location = new Point(239, 61);
             label7.Name = "label7";
-            label7.Size = new Size(72, 19);
+            label7.Size = new Size(94, 22);
             label7.TabIndex = 3;
             label7.Text = "Ngày sinh:";
             // 
@@ -318,13 +321,13 @@
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, HoVaTen, DienThoai, DiaChi, NgaySinh, TenDangNhap, QuyenHan });
             dataGridView.Dock = DockStyle.Fill;
-            dataGridView.Location = new Point(3, 22);
+            dataGridView.Location = new Point(3, 26);
             dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
             dataGridView.ReadOnly = true;
             dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
-            dataGridView.Size = new Size(976, 346);
+            dataGridView.Size = new Size(976, 342);
             dataGridView.TabIndex = 0;
             // 
             // STT
@@ -390,7 +393,7 @@
             // 
             // frmNhanVien
             // 
-            AutoScaleDimensions = new SizeF(9F, 19F);
+            AutoScaleDimensions = new SizeF(11F, 22F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1006, 537);
             Controls.Add(groupBox2);

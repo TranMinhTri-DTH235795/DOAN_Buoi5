@@ -53,7 +53,7 @@
             STT = new DataGridViewTextBoxColumn();
             HoVaTen = new DataGridViewTextBoxColumn();
             DienThoai = new DataGridViewTextBoxColumn();
-            Gmail = new DataGridViewTextBoxColumn();
+            Email = new DataGridViewTextBoxColumn();
             DiemTichLuy = new DataGridViewTextBoxColumn();
             DiaChi = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
@@ -93,31 +93,31 @@
             // 
             txtDiemTichLuy.Location = new Point(548, 68);
             txtDiemTichLuy.Name = "txtDiemTichLuy";
-            txtDiemTichLuy.Size = new Size(111, 26);
+            txtDiemTichLuy.Size = new Size(111, 30);
             txtDiemTichLuy.TabIndex = 2;
             // 
             // txtDienThoai
             // 
-            txtDienThoai.Location = new Point(479, 36);
+            txtDienThoai.Location = new Point(531, 36);
             txtDienThoai.Name = "txtDienThoai";
-            txtDienThoai.Size = new Size(180, 26);
+            txtDienThoai.Size = new Size(128, 30);
             txtDienThoai.TabIndex = 2;
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(455, 71);
+            label5.Location = new Point(428, 71);
             label5.Name = "label5";
-            label5.Size = new Size(87, 19);
+            label5.Size = new Size(116, 22);
             label5.TabIndex = 1;
             label5.Text = "Điểm tích lũy";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(382, 39);
+            label3.Location = new Point(405, 39);
             label3.Name = "label3";
-            label3.Size = new Size(91, 19);
+            label3.Size = new Size(120, 22);
             label3.TabIndex = 1;
             label3.Text = "Số điện thoại:";
             // 
@@ -125,7 +125,7 @@
             // 
             txtDiaChi.Location = new Point(82, 100);
             txtDiaChi.Name = "txtDiaChi";
-            txtDiaChi.Size = new Size(577, 26);
+            txtDiaChi.Size = new Size(577, 30);
             txtDiaChi.TabIndex = 2;
             // 
             // label4
@@ -133,7 +133,7 @@
             label4.AutoSize = true;
             label4.Location = new Point(22, 103);
             label4.Name = "label4";
-            label4.Size = new Size(54, 19);
+            label4.Size = new Size(74, 22);
             label4.TabIndex = 1;
             label4.Text = "Địa chỉ:";
             // 
@@ -141,7 +141,7 @@
             // 
             txtEmail.Location = new Point(82, 68);
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(367, 26);
+            txtEmail.Size = new Size(326, 30);
             txtEmail.TabIndex = 2;
             // 
             // label2
@@ -149,15 +149,15 @@
             label2.AutoSize = true;
             label2.Location = new Point(22, 71);
             label2.Name = "label2";
-            label2.Size = new Size(45, 19);
+            label2.Size = new Size(63, 22);
             label2.TabIndex = 1;
             label2.Text = "Email:";
             // 
             // txtHoVaTen
             // 
-            txtHoVaTen.Location = new Point(104, 36);
+            txtHoVaTen.Location = new Point(127, 36);
             txtHoVaTen.Name = "txtHoVaTen";
-            txtHoVaTen.Size = new Size(272, 26);
+            txtHoVaTen.Size = new Size(272, 30);
             txtHoVaTen.TabIndex = 2;
             // 
             // label1
@@ -165,7 +165,7 @@
             label1.AutoSize = true;
             label1.Location = new Point(22, 39);
             label1.Name = "label1";
-            label1.Size = new Size(76, 19);
+            label1.Size = new Size(99, 22);
             label1.TabIndex = 1;
             label1.Text = "Họ và Tên:";
             // 
@@ -197,6 +197,7 @@
             btnNhap.TabIndex = 0;
             btnNhap.Text = "Nhập";
             btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // btnXuat
             // 
@@ -206,6 +207,7 @@
             btnXuat.TabIndex = 0;
             btnXuat.Text = "Xuất";
             btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
             // 
             // btnThem
             // 
@@ -273,13 +275,14 @@
             dataGridView.AllowUserToResizeRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, HoVaTen, DienThoai, Gmail, DiemTichLuy, DiaChi });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, HoVaTen, DienThoai, Email, DiemTichLuy, DiaChi });
             dataGridView.Dock = DockStyle.Fill;
-            dataGridView.Location = new Point(3, 22);
+            dataGridView.Location = new Point(3, 26);
             dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersVisible = false;
-            dataGridView.Size = new Size(958, 322);
+            dataGridView.RowHeadersWidth = 51;
+            dataGridView.Size = new Size(958, 318);
             dataGridView.TabIndex = 0;
             // 
             // STT
@@ -287,45 +290,51 @@
             STT.DataPropertyName = "ID";
             STT.FillWeight = 15F;
             STT.HeaderText = "ID";
+            STT.MinimumWidth = 6;
             STT.Name = "STT";
             // 
             // HoVaTen
             // 
             HoVaTen.DataPropertyName = "HoVaTen";
-            HoVaTen.FillWeight = 90F;
+            HoVaTen.FillWeight = 80F;
             HoVaTen.HeaderText = "Họ và tên";
+            HoVaTen.MinimumWidth = 6;
             HoVaTen.Name = "HoVaTen";
             // 
             // DienThoai
             // 
             DienThoai.DataPropertyName = "DienThoai";
-            DienThoai.FillWeight = 90F;
+            DienThoai.FillWeight = 70F;
             DienThoai.HeaderText = "Điện Thoại";
+            DienThoai.MinimumWidth = 6;
             DienThoai.Name = "DienThoai";
             // 
-            // Gmail
+            // Email
             // 
-            Gmail.DataPropertyName = "Email";
-            Gmail.FillWeight = 90F;
-            Gmail.HeaderText = "Gmail";
-            Gmail.Name = "Gmail";
+            Email.DataPropertyName = "Email";
+            Email.FillWeight = 80F;
+            Email.HeaderText = "Gmail";
+            Email.MinimumWidth = 6;
+            Email.Name = "Email";
             // 
             // DiemTichLuy
             // 
             DiemTichLuy.DataPropertyName = "DiemTichLuy";
             DiemTichLuy.FillWeight = 40F;
             DiemTichLuy.HeaderText = "Điểm TL";
+            DiemTichLuy.MinimumWidth = 6;
             DiemTichLuy.Name = "DiemTichLuy";
             // 
             // DiaChi
             // 
             DiaChi.DataPropertyName = "DiaChi";
             DiaChi.HeaderText = "Địa chỉ";
+            DiaChi.MinimumWidth = 6;
             DiaChi.Name = "DiaChi";
             // 
             // frmKhachHang
             // 
-            AutoScaleDimensions = new SizeF(9F, 19F);
+            AutoScaleDimensions = new SizeF(11F, 22F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(993, 510);
             Controls.Add(groupBox2);
@@ -370,7 +379,7 @@
         private DataGridViewTextBoxColumn STT;
         private DataGridViewTextBoxColumn HoVaTen;
         private DataGridViewTextBoxColumn DienThoai;
-        private DataGridViewTextBoxColumn Gmail;
+        private DataGridViewTextBoxColumn Email;
         private DataGridViewTextBoxColumn DiemTichLuy;
         private DataGridViewTextBoxColumn DiaChi;
     }

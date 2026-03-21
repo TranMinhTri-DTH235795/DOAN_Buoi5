@@ -30,14 +30,8 @@ namespace QuanLyCuaHang.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<string>("QuocGia")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("TenHang")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ThongTinLienHe")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
@@ -141,15 +135,9 @@ namespace QuanLyCuaHang.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<string>("MoTa")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("TenLoai")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("ThuTuHienThi")
-                        .HasColumnType("int");
 
                     b.HasKey("ID");
 

@@ -113,6 +113,7 @@
             btnXuat.TabIndex = 27;
             btnXuat.Text = "Xuất";
             btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
             // 
             // btnXoa
             // 
@@ -151,6 +152,7 @@
             btnNhap.TabIndex = 26;
             btnNhap.Text = "Nhập";
             btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // btnHuyBo
             // 
@@ -170,6 +172,7 @@
             btnThoat.TabIndex = 31;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = true;
+            btnThoat.Click += btnThoat_Click;
             // 
             // btnSua
             // 
@@ -214,14 +217,14 @@
             // 
             txtMoTa.Location = new Point(149, 154);
             txtMoTa.Name = "txtMoTa";
-            txtMoTa.Size = new Size(481, 26);
+            txtMoTa.Size = new Size(481, 30);
             txtMoTa.TabIndex = 3;
             // 
             // txtTenSanPham
             // 
             txtTenSanPham.Location = new Point(149, 119);
             txtTenSanPham.Name = "txtTenSanPham";
-            txtTenSanPham.Size = new Size(481, 26);
+            txtTenSanPham.Size = new Size(481, 30);
             txtTenSanPham.TabIndex = 3;
             // 
             // numDonGia
@@ -229,7 +232,7 @@
             numDonGia.Location = new Point(480, 81);
             numDonGia.Maximum = new decimal(new int[] { 1000000000, 0, 0, 0 });
             numDonGia.Name = "numDonGia";
-            numDonGia.Size = new Size(150, 26);
+            numDonGia.Size = new Size(150, 30);
             numDonGia.TabIndex = 2;
             numDonGia.ThousandsSeparator = true;
             // 
@@ -238,7 +241,7 @@
             numSoLuong.Location = new Point(480, 41);
             numSoLuong.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             numSoLuong.Name = "numSoLuong";
-            numSoLuong.Size = new Size(150, 26);
+            numSoLuong.Size = new Size(150, 30);
             numSoLuong.TabIndex = 2;
             numSoLuong.ThousandsSeparator = true;
             // 
@@ -248,7 +251,7 @@
             cboLoaiSanPham.Items.AddRange(new object[] { "Bàn phím" });
             cboLoaiSanPham.Location = new Point(149, 40);
             cboLoaiSanPham.Name = "cboLoaiSanPham";
-            cboLoaiSanPham.Size = new Size(211, 27);
+            cboLoaiSanPham.Size = new Size(211, 30);
             cboLoaiSanPham.TabIndex = 1;
             // 
             // cboHangSanXuat
@@ -257,7 +260,7 @@
             cboHangSanXuat.Items.AddRange(new object[] { "Xiaomeng", "Aula", "Anke" });
             cboHangSanXuat.Location = new Point(149, 80);
             cboHangSanXuat.Name = "cboHangSanXuat";
-            cboHangSanXuat.Size = new Size(211, 27);
+            cboHangSanXuat.Size = new Size(211, 30);
             cboHangSanXuat.TabIndex = 1;
             // 
             // label4
@@ -265,7 +268,7 @@
             label4.AutoSize = true;
             label4.Location = new Point(18, 162);
             label4.Name = "label4";
-            label4.Size = new Size(110, 19);
+            label4.Size = new Size(140, 22);
             label4.TabIndex = 0;
             label4.Text = "Mô tả sản phẩm:";
             // 
@@ -274,7 +277,7 @@
             label3.AutoSize = true;
             label3.Location = new Point(18, 122);
             label3.Name = "label3";
-            label3.Size = new Size(96, 19);
+            label3.Size = new Size(124, 22);
             label3.TabIndex = 0;
             label3.Text = "Tên sản phẩm:";
             // 
@@ -283,7 +286,7 @@
             label6.AutoSize = true;
             label6.Location = new Point(387, 83);
             label6.Name = "label6";
-            label6.Size = new Size(59, 19);
+            label6.Size = new Size(79, 22);
             label6.TabIndex = 0;
             label6.Text = "Đơn giá:";
             // 
@@ -292,7 +295,7 @@
             label5.AutoSize = true;
             label5.Location = new Point(387, 43);
             label5.Name = "label5";
-            label5.Size = new Size(67, 19);
+            label5.Size = new Size(88, 22);
             label5.TabIndex = 0;
             label5.Text = "Số lượng:";
             // 
@@ -301,7 +304,7 @@
             label2.AutoSize = true;
             label2.Location = new Point(18, 83);
             label2.Name = "label2";
-            label2.Size = new Size(97, 19);
+            label2.Size = new Size(125, 22);
             label2.TabIndex = 0;
             label2.Text = "Hãng sản xuất:";
             // 
@@ -310,7 +313,7 @@
             label1.AutoSize = true;
             label1.Location = new Point(18, 43);
             label1.Name = "label1";
-            label1.Size = new Size(67, 19);
+            label1.Size = new Size(90, 22);
             label1.TabIndex = 0;
             label1.Text = "Phân loại:";
             // 
@@ -332,12 +335,12 @@
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, TenLoai, TenHangSanXuat, TenSanPham, SoLuongTon, DonGia, HinhAnh });
             dataGridView.Dock = DockStyle.Fill;
-            dataGridView.Location = new Point(3, 22);
+            dataGridView.Location = new Point(3, 26);
             dataGridView.Name = "dataGridView";
             dataGridView.ReadOnly = true;
             dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
-            dataGridView.Size = new Size(996, 171);
+            dataGridView.Size = new Size(996, 167);
             dataGridView.TabIndex = 0;
             dataGridView.CellFormatting += dataGridView_CellFormatting;
             // 
@@ -354,6 +357,7 @@
             // 
             TenLoai.DataPropertyName = "TenLoai";
             TenLoai.HeaderText = "Phân loại";
+            TenLoai.MinimumWidth = 6;
             TenLoai.Name = "TenLoai";
             TenLoai.ReadOnly = true;
             // 
@@ -361,6 +365,7 @@
             // 
             TenHangSanXuat.DataPropertyName = "TenHangSanXuat";
             TenHangSanXuat.HeaderText = "Hãng sản xuất ";
+            TenHangSanXuat.MinimumWidth = 6;
             TenHangSanXuat.Name = "TenHangSanXuat";
             TenHangSanXuat.ReadOnly = true;
             // 
@@ -368,6 +373,7 @@
             // 
             TenSanPham.DataPropertyName = "TenSanPham";
             TenSanPham.HeaderText = "Tên sản phẩm";
+            TenSanPham.MinimumWidth = 6;
             TenSanPham.Name = "TenSanPham";
             TenSanPham.ReadOnly = true;
             // 
@@ -379,6 +385,7 @@
             dataGridViewCellStyle1.NullValue = null;
             SoLuongTon.DefaultCellStyle = dataGridViewCellStyle1;
             SoLuongTon.HeaderText = "Số lượng ";
+            SoLuongTon.MinimumWidth = 6;
             SoLuongTon.Name = "SoLuongTon";
             SoLuongTon.ReadOnly = true;
             // 
@@ -390,18 +397,20 @@
             dataGridViewCellStyle2.NullValue = null;
             DonGia.DefaultCellStyle = dataGridViewCellStyle2;
             DonGia.HeaderText = "Đơn giá";
+            DonGia.MinimumWidth = 6;
             DonGia.Name = "DonGia";
             DonGia.ReadOnly = true;
             // 
             // HinhAnh
             // 
             HinhAnh.HeaderText = "Hình ảnh";
+            HinhAnh.MinimumWidth = 6;
             HinhAnh.Name = "HinhAnh";
             HinhAnh.ReadOnly = true;
             // 
             // frmSanPham
             // 
-            AutoScaleDimensions = new SizeF(9F, 19F);
+            AutoScaleDimensions = new SizeF(11F, 22F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1021, 495);
             Controls.Add(groupBox2);

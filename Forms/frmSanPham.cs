@@ -1,5 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
+﻿using ClosedXML.Excel;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using QuanLyCuaHang.Data;
+using Slugify;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,7 +12,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Slugify;
 namespace QuanLyCuaHang.Forms
 {
     public partial class frmSanPham : Form
@@ -255,7 +256,7 @@ DialogResult.Yes)
 
             // ===== THÊM MỚI =====
             if (xuLyThem)
-            {   
+            {
 
                 SanPham sp = new SanPham()
                 {
@@ -342,6 +343,158 @@ DialogResult.Yes)
 
             frmSanPham_Load(sender, e);
         }
+
+        private void btnNhap_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Title = "Nhập dữ liệu từ tập tin Excel";
+            openFileDialog.Filter = "Tập tin Excel|*.xls;*.xlsx";
+            openFileDialog.Multiselect = false;
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+                    using (XLWorkbook workbook = new XLWorkbook(openFileDialog.FileName))
+                    {
+                        IXLWorksheet worksheet = workbook.Worksheet(1);
+                        bool firstRow = true;
+                        string readRange = "1:1";
+                        foreach (IXLRow row in worksheet.RowsUsed())
+                        {
+                            // Đọc dòng tiêu đề (dòng đầu tiên) 
+                            if (firstRow)
+                            {
+                                readRange = string.Format("{0}:{1}", 1, row.LastCellUsed().Address.ColumnNumber);
+                                foreach (IXLCell cell in row.Cells(readRange))
+                                    table.Columns.Add(cell.Value.ToString());
+                                firstRow = false;
+                            }
+                            else // Đọc các dòng nội dung (các dòng tiếp theo) 
+                            {
+                                table.Rows.Add();
+                                int cellIndex = 0;
+                                foreach (IXLCell cell in row.Cells(readRange))
+                                {
+                                    table.Rows[table.Rows.Count - 1][cellIndex] = cell.Value.ToString();
+                                    cellIndex++;
+                                }
+                            }
+                        }
+                        if (table.Rows.Count > 0)
+                        {
+                            foreach (DataRow r in table.Rows)
+                            {
+                                SanPham sp = new SanPham();
+                                sp.LoaiSanPhamID = Convert.ToInt32(r["PhanLoai"]);
+
+                                sp.HangSanXuatID = Convert.ToInt32(r["HangSanXuat"]);
+
+                                sp.TenSanPham = r["TenSanPham"].ToString();
+
+                                sp.SoLuongTon = Convert.ToInt32(r["SoLuongTon"]);
+
+
+                                sp.DonGia = Convert.ToInt32(r["DonGia"]);
+
+                                sp.HinhAnh = r["HinhAnh"].ToString();
+
+                                context.SanPham.Add(sp);
+                            }
+                            context.SaveChanges();
+
+                            MessageBox.Show("Đã nhập thành công " + table.Rows.Count + " dòng.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            frmSanPham_Load(sender, e);
+                        }
+                        if (firstRow)
+                            MessageBox.Show("Tập tin Excel rỗng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                }
+            }
+        }
+
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnXuat_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất dữ liệu ra tập tin Excel";
+            // ClosedXML chủ yếu hỗ trợ định dạng .xlsx mới
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            // Dùng ToString để định dạng ngày tháng chuẩn, tránh lỗi ký tự đặc biệt
+            saveFileDialog.FileName = "DanhSachSanPham_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+
+                    // 1. Tạo các cột với tên tiếng Việt cho dễ đọc
+                    table.Columns.AddRange(new DataColumn[7] {
+                new DataColumn("ID", typeof(int)),
+    new DataColumn("PhanLoai", typeof(string)),
+    new DataColumn("HangSanXuat", typeof(string)),
+    new DataColumn("TenSanPham", typeof(string)),
+    new DataColumn("SoLuong", typeof(string)),
+    new DataColumn("DonGia",typeof(string)),
+    new DataColumn("HinhAnh",typeof(string))
+            });
+
+                    // 2. Lấy dữ liệu từ DB, kết hợp LINQ để lấy Tên thay vì ID
+                    var danhSachSP = context.SanPham.Select(sp => new
+                    {
+                        ID = sp.ID,
+                        TenLoai = sp.LoaiSanPham.TenLoai,
+                        TenHang = sp.HangSanXuat.TenHang,
+                        TenSanPham = sp.TenSanPham,
+                        SoLuongTon = sp.SoLuongTon,
+                        DonGia = sp.DonGia,
+                        MoTa = sp.MoTa,
+                        HinhAnh = sp.HinhAnh
+                    }).ToList();
+
+                    // 3. Đổ dữ liệu vào DataTable
+                    if (danhSachSP.Count > 0)
+                    {
+                        foreach (var p in danhSachSP)
+                        {
+                            table.Rows.Add(p.ID, p.TenLoai, p.TenHang, p.TenSanPham, p.SoLuongTon, p.DonGia, p.MoTa, p.HinhAnh);
+                        }
+                    }
+
+                    // 4. Lưu ra file Excel
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(table, "SanPham");
+
+                        // Tự động căn chỉnh độ rộng cột cho vừa với chữ
+                        sheet.Columns().AdjustToContents();
+
+                        // (Tùy chọn) Tô màu nền cho dòng tiêu đề cho đẹp
+                        sheet.Row(1).Style.Fill.BackgroundColor = XLColor.LightBlue;
+                        sheet.Row(1).Style.Font.Bold = true;
+
+                        wb.SaveAs(saveFileDialog.FileName);
+
+                        MessageBox.Show("Đã xuất dữ liệu ra tập tin Excel thành công.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+
+        }
+
     }
-    
 }

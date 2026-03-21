@@ -29,26 +29,20 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
-            button8 = new Button();
-            button7 = new Button();
+            btnXuat = new Button();
+            btnNhap = new Button();
             btnLuu = new Button();
             btnThoat = new Button();
             btnXoa = new Button();
             btnHuyBo = new Button();
             btnSua = new Button();
             btnThem = new Button();
-            label3 = new Label();
-            label2 = new Label();
             label1 = new Label();
-            txtThongTinLienHe = new TextBox();
-            txtQuocGia = new TextBox();
             txtTenHangSanXuat = new TextBox();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
             STT = new DataGridViewTextBoxColumn();
             TenHang = new DataGridViewTextBoxColumn();
-            QuocGia = new DataGridViewTextBoxColumn();
-            ThongTinLienHe = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
@@ -56,19 +50,15 @@
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(button8);
-            groupBox1.Controls.Add(button7);
+            groupBox1.Controls.Add(btnXuat);
+            groupBox1.Controls.Add(btnNhap);
             groupBox1.Controls.Add(btnLuu);
             groupBox1.Controls.Add(btnThoat);
             groupBox1.Controls.Add(btnXoa);
             groupBox1.Controls.Add(btnHuyBo);
             groupBox1.Controls.Add(btnSua);
             groupBox1.Controls.Add(btnThem);
-            groupBox1.Controls.Add(label3);
-            groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(label1);
-            groupBox1.Controls.Add(txtThongTinLienHe);
-            groupBox1.Controls.Add(txtQuocGia);
             groupBox1.Controls.Add(txtTenHangSanXuat);
             groupBox1.Location = new Point(15, 15);
             groupBox1.Margin = new Padding(4);
@@ -79,23 +69,25 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin hãng sản xuất";
             // 
-            // button8
+            // btnXuat
             // 
-            button8.Location = new Point(829, 70);
-            button8.Name = "button8";
-            button8.Size = new Size(76, 29);
-            button8.TabIndex = 3;
-            button8.Text = "button2";
-            button8.UseVisualStyleBackColor = true;
+            btnXuat.Location = new Point(829, 70);
+            btnXuat.Name = "btnXuat";
+            btnXuat.Size = new Size(76, 29);
+            btnXuat.TabIndex = 3;
+            btnXuat.Text = "Xuất";
+            btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
             // 
-            // button7
+            // btnNhap
             // 
-            button7.Location = new Point(739, 70);
-            button7.Name = "button7";
-            button7.Size = new Size(75, 29);
-            button7.TabIndex = 2;
-            button7.Text = "button1";
-            button7.UseVisualStyleBackColor = true;
+            btnNhap.Location = new Point(739, 70);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(75, 29);
+            btnNhap.TabIndex = 2;
+            btnNhap.Text = "Nhập";
+            btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // btnLuu
             // 
@@ -156,58 +148,22 @@
             btnThem.UseVisualStyleBackColor = true;
             btnThem.Click += btnThem_Click;
             // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(47, 104);
-            label3.Margin = new Padding(4, 0, 4, 0);
-            label3.Name = "label3";
-            label3.Size = new Size(114, 19);
-            label3.TabIndex = 1;
-            label3.Text = "Thông tin liên hệ: ";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(83, 70);
-            label2.Margin = new Padding(4, 0, 4, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(71, 19);
-            label2.TabIndex = 1;
-            label2.Text = "Quốc Gia:";
-            // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Location = new Point(30, 36);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
-            label1.Size = new Size(124, 19);
+            label1.Size = new Size(160, 22);
             label1.TabIndex = 1;
             label1.Text = "Tên hãng sản xuất: ";
             // 
-            // txtThongTinLienHe
-            // 
-            txtThongTinLienHe.Location = new Point(162, 101);
-            txtThongTinLienHe.Margin = new Padding(4);
-            txtThongTinLienHe.Name = "txtThongTinLienHe";
-            txtThongTinLienHe.Size = new Size(344, 26);
-            txtThongTinLienHe.TabIndex = 0;
-            // 
-            // txtQuocGia
-            // 
-            txtQuocGia.Location = new Point(162, 67);
-            txtQuocGia.Margin = new Padding(4);
-            txtQuocGia.Name = "txtQuocGia";
-            txtQuocGia.Size = new Size(344, 26);
-            txtQuocGia.TabIndex = 0;
-            // 
             // txtTenHangSanXuat
             // 
-            txtTenHangSanXuat.Location = new Point(162, 33);
+            txtTenHangSanXuat.Location = new Point(198, 33);
             txtTenHangSanXuat.Margin = new Padding(4);
             txtTenHangSanXuat.Name = "txtTenHangSanXuat";
-            txtTenHangSanXuat.Size = new Size(743, 26);
+            txtTenHangSanXuat.Size = new Size(707, 30);
             txtTenHangSanXuat.TabIndex = 0;
             // 
             // groupBox2
@@ -225,13 +181,14 @@
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, TenHang, QuocGia, ThongTinLienHe });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { STT, TenHang });
             dataGridView.Dock = DockStyle.Fill;
-            dataGridView.Location = new Point(3, 22);
+            dataGridView.Location = new Point(3, 26);
             dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersVisible = false;
-            dataGridView.Size = new Size(913, 317);
+            dataGridView.RowHeadersWidth = 51;
+            dataGridView.Size = new Size(913, 313);
             dataGridView.TabIndex = 0;
             // 
             // STT
@@ -239,30 +196,19 @@
             STT.DataPropertyName = "ID";
             STT.FillWeight = 15F;
             STT.HeaderText = "ID";
+            STT.MinimumWidth = 6;
             STT.Name = "STT";
             // 
             // TenHang
             // 
             TenHang.DataPropertyName = "TenHang";
             TenHang.HeaderText = "Tên hãng sản xuất ";
+            TenHang.MinimumWidth = 6;
             TenHang.Name = "TenHang";
-            // 
-            // QuocGia
-            // 
-            QuocGia.DataPropertyName = "QuocGia";
-            QuocGia.FillWeight = 60F;
-            QuocGia.HeaderText = "Quốc Gia";
-            QuocGia.Name = "QuocGia";
-            // 
-            // ThongTinLienHe
-            // 
-            ThongTinLienHe.DataPropertyName = "ThongTinLienHe";
-            ThongTinLienHe.HeaderText = "Thông tin liên hệ";
-            ThongTinLienHe.Name = "ThongTinLienHe";
             // 
             // frmHangSanXuat
             // 
-            AutoScaleDimensions = new SizeF(9F, 19F);
+            AutoScaleDimensions = new SizeF(11F, 22F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(939, 510);
             Controls.Add(groupBox2);
@@ -286,21 +232,15 @@
         private Button btnThem;
         private Label label1;
         private TextBox txtTenHangSanXuat;
-        private Button button8;
-        private Button button7;
+        private Button btnXuat;
+        private Button btnNhap;
         private Button btnLuu;
         private Button btnThoat;
         private Button btnXoa;
         private Button btnHuyBo;
         private GroupBox groupBox2;
         private DataGridView dataGridView;
-        private Label label2;
-        private TextBox txtQuocGia;
-        private Label label3;
-        private TextBox txtThongTinLienHe;
         private DataGridViewTextBoxColumn STT;
         private DataGridViewTextBoxColumn TenHang;
-        private DataGridViewTextBoxColumn QuocGia;
-        private DataGridViewTextBoxColumn ThongTinLienHe;
     }
 }

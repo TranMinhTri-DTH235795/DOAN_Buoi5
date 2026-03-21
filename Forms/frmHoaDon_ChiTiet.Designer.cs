@@ -37,7 +37,6 @@
             cboNhanVien = new ComboBox();
             label3 = new Label();
             label1 = new Label();
-            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
             STT = new DataGridViewTextBoxColumn();
@@ -57,6 +56,8 @@
             label5 = new Label();
             label4 = new Label();
             cboSanPham = new ComboBox();
+            btnNhap = new Button();
+            btnXuat = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
@@ -157,6 +158,8 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(btnNhap);
+            groupBox2.Controls.Add(btnXuat);
             groupBox2.Controls.Add(dataGridView);
             groupBox2.Controls.Add(btnThoat);
             groupBox2.Controls.Add(btnInHoaDon);
@@ -236,7 +239,7 @@
             // 
             // btnThoat
             // 
-            btnThoat.Location = new Point(423, 281);
+            btnThoat.Location = new Point(340, 281);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(75, 29);
             btnThoat.TabIndex = 3;
@@ -246,7 +249,7 @@
             // 
             // btnInHoaDon
             // 
-            btnInHoaDon.Location = new Point(315, 281);
+            btnInHoaDon.Location = new Point(232, 281);
             btnInHoaDon.Name = "btnInHoaDon";
             btnInHoaDon.Size = new Size(102, 29);
             btnInHoaDon.TabIndex = 3;
@@ -255,7 +258,7 @@
             // 
             // btnLuuHoaDon
             // 
-            btnLuuHoaDon.Location = new Point(204, 281);
+            btnLuuHoaDon.Location = new Point(121, 281);
             btnLuuHoaDon.Name = "btnLuuHoaDon";
             btnLuuHoaDon.Size = new Size(105, 29);
             btnLuuHoaDon.TabIndex = 3;
@@ -341,6 +344,26 @@
             cboSanPham.TabIndex = 1;
             cboSanPham.SelectionChangeCommitted += cboSanPham_SelectionChangeCommitted;
             // 
+            // btnNhap
+            // 
+            btnNhap.Location = new Point(420, 281);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(91, 29);
+            btnNhap.TabIndex = 19;
+            btnNhap.Text = "Nhập";
+            btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
+            // 
+            // btnXuat
+            // 
+            btnXuat.Location = new Point(517, 281);
+            btnXuat.Name = "btnXuat";
+            btnXuat.Size = new Size(91, 29);
+            btnXuat.TabIndex = 20;
+            btnXuat.Text = "Xuất";
+            btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
+            // 
             // frmHoaDon_ChiTiet
             // 
             AutoScaleDimensions = new SizeF(9F, 19F);
@@ -373,7 +396,6 @@
         private ComboBox cboNhanVien;
         private Label label3;
         private Label label1;
-        private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private GroupBox groupBox2;
         private Label label4;
         private ComboBox cboSanPham;
@@ -395,5 +417,7 @@
         private DataGridViewTextBoxColumn SoLuongBan;
         private DataGridViewTextBoxColumn ThanhTien;
         private DataGridViewTextBoxColumn ThoiGianBaoHanh;
+        private Button btnNhap;
+        private Button btnXuat;
     }
 }

@@ -11,9 +11,6 @@ namespace QuanLyCuaHang.Data
     {
         public int ID { get; set; }
         public string TenLoai { get; set; } // Ví dụ: Bàn phím cơ, Keycap, Phụ kiện
-        public string? MoTa { get; set; } // Bổ sung mô tả loại
-        public int ThuTuHienThi { get; set; } // Hỗ trợ tùy chỉnh giao diện
-
         public virtual ObservableCollectionListSource<SanPham> SanPham { get; } = new();
     }
 }
